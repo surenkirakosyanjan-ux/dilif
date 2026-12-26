@@ -4,20 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Դիլիֆի Բարբառ | Դիլիֆ Գյուղ</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <!-- Header / Մենյու -->
-    <header>
-        <div class="logo">ԴԻԼԻՖ / დილიფი</div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Գլխավոր</a></li>
-                <li><a href="barbar.html" class="active">Բարբառ</a></li>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="splash.css">
+    <link rel="stylesheet" href="nav-glass.css">
+
+    <link rel="icon" type="image/jpeg" href="fav.jpg">
+    <link rel="apple-touch-icon" href="fav.jpg">
+</head>
+<body class="has-liquid-nav">
+
+    <div id="dilif-splash" aria-hidden="true">
+        <div class="dilif-splash-pill">
+            <img src="fav.jpg" alt="DILIF Logo" class="dilif-splash-logo">
+            <span class="dilif-splash-word">DILIF</span>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header style="position: sticky; top: 0; z-index: 1000; background-color: #234e8a; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+        <div class="logo-menu-btn" onclick="toggleNavMenu()" style="display: flex; align-items: center; cursor: pointer;">
+            <img src="favicon.png" alt="Dilif Logo" style="height: 45px; width: auto; display: block; background-color: white; padding: 4px 8px; border-radius: 6px;">
+            <span style="color: white; margin-left: 10px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                Մենյու <i id="menu-arrow" class="fas fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+            </span>
+        </div>
+
+        <div class="lang-switch" style="display: flex; align-items: center; gap: 8px;">
+            <button class="active" style="background: transparent; border: 1px solid white; color: white; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
+                <img src="https://flagcdn.com/w20/am.png" alt="Armenia" style="vertical-align: middle;">
+            </button>
+        </div>
+    </header>
+
+    <!-- Սառցե նուրբ շերտ Header-ի տակ -->
+    <div style="height: 2px; width: 100%; background: linear-gradient(90deg, transparent, rgba(191, 219, 254, 0.8), rgba(255, 255, 255, 0.9), rgba(191, 219, 254, 0.8), transparent); box-shadow: 0 0 8px rgba(191, 219, 254, 0.8);"></div>
+
+    <!-- Բացվող Մենյուի վահանակը (Liquid Glass) -->
+    <div id="dropdownNavMenu" style="max-height: 0; overflow: hidden; background: rgba(30, 58, 138, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 10px 25px rgba(0,0,0,0.3);">
+        <nav style="max-width: 500px; margin: 0 auto; padding: 20px 15px;">
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px;">
+                <li><a href="index.html#about" onclick="toggleNavMenu()" style="display: block; padding: 14px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03));">Մեր Մասին</a></li>
+                <li><a href="index.html#sightseeing" onclick="toggleNavMenu()" style="display: block; padding: 14px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03));">Տեսարժան Վայրեր</a></li>
+                <li><a href="barbar.html" style="display: block; padding: 14px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255,255,255,0.45); border-radius: 14px; background: linear-gradient(135deg, rgba(96,165,250,0.35), rgba(255,255,255,0.08));">Բարբառ</a></li>
+                <li><a href="gallery.html" style="display: block; padding: 14px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03));">Լուսանկարներ</a></li>
             </ul>
         </nav>
-    </header>
+    </div>
+
 
     <!-- Hero section -->
     <section class="hero" style="min-height: 200px; padding: 2rem 1rem;">
@@ -193,6 +228,44 @@
         <p>&copy; 2026 Դիլիֆ Գյուղ | Dilif Village</p>
         <p class="company-credits">Էջը պատրաստվել է <strong>KIRAKOSYAN Company</strong>-ի կողմից</p>
     </footer>
+<nav class="dilif-bottom-nav-wrap" aria-label="Հիմնական նավիգացիա">
+  <div class="dilif-bottom-nav">
+    <a href="index.html" class="dilif-nav-item">
+      <i class="fas fa-house"></i>
+      <span>Գլխավոր</span>
+    </a>
+    <a href="gallery.html" class="dilif-nav-item">
+      <i class="fas fa-images"></i>
+      <span>Նկարներ</span>
+    </a>
+    <a href="barbar.html" class="dilif-nav-item is-active">
+      <i class="fas fa-comments"></i>
+      <span>Բարբառ</span>
+    </a>
+    <a href="index.html#sightseeing" class="dilif-nav-item">
+      <i class="fas fa-place-of-worship"></i>
+      <span>Վայրեր</span>
+    </a>
+  </div>
+</nav>
+
+<script src="splash.js"></script>
+<script>
+  function toggleNavMenu() {
+    const menu = document.getElementById('dropdownNavMenu');
+    const arrow = document.getElementById('menu-arrow');
+    if (!menu) return;
+
+    const isOpen = menu.style.maxHeight && menu.style.maxHeight !== '0px';
+    if (isOpen) {
+      menu.style.maxHeight = '0px'
+      if (arrow) arrow.style.transform = 'rotate(0deg)';
+    } else {
+      menu.style.maxHeight = menu.scrollHeight + 'px';
+      if (arrow) arrow.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
 
 </body>
 </html>

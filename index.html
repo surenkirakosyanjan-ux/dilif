@@ -6,7 +6,9 @@
     <title>Դիլիֆ | Դիլիֆի մասին</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="splash.css">
+    <link rel="stylesheet" href="nav-glass.css">
     <link rel="icon" type="image/jpeg" href="fav.jpg">
     <link rel="apple-touch-icon" href="fav.jpg">
     <link rel="icon" type="image/jpeg" sizes="32x32" href="fav.jpg">
@@ -21,7 +23,14 @@
     });
   });
 </script>
-<body>
+<body class="has-liquid-nav">
+      <div id="dilif-splash" aria-hidden="true">
+        <div class="dilif-splash-pill">
+          <img src="fav.jpg" alt="DILIF Logo" class="dilif-splash-logo">
+          <span class="dilif-splash-word">DILIF</span>
+        </div>
+      </div>
+
 <!-- PWA Տեղադրման կոճակ / Բաններ -->
   <div id="pwa-install-banner" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #ffffff; padding: 14px 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 9999; align-items: center; gap: 12px; font-family: sans-serif; width: 90%; max-width: 400px; border: 1px solid #334155;">
     <span style="font-size: 14px; flex-grow: 1;">📲 Տեղադրեք <b>Dilif Online</b>-ը հեռախոսում</span>
@@ -112,11 +121,7 @@
                         Լուսանկարներ
                     </a>
                 </li>
-                <li>
-                    <a href="videos.html" style="display: block; padding: 14px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03)); backdrop-filter: blur(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08))'; this.style.borderColor='rgba(255, 255, 255, 0.5)'; this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 40px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6)';" onmouseout="this.style.background='linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03))'; this.style.borderColor='rgba(255, 255, 255, 0.25)'; this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)';">
-                        Տեսանյութեր
-                    </a>
-                </li>
+
                 <li>
                     <a href="#contact" onclick="toggleNavMenu()" style="display: block; padding: 14px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03)); backdrop-filter: blur(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08))'; this.style.borderColor='rgba(255, 255, 255, 0.5)'; this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 40px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6)';" onmouseout="this.style.background='linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03))'; this.style.borderColor='rgba(255, 255, 255, 0.25)'; this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)';">
                         Կապ
@@ -660,4 +665,27 @@ setInterval(createSnowflake, 120);
       .then(() => console.log('Service Worker Registered Successfully'));
   }
 </script>
-</html>
+        </script>
+        <nav class="dilif-bottom-nav-wrap" aria-label="Հիմնական նավիգացիա">
+          <div class="dilif-bottom-nav">
+            <a href="index.html" class="dilif-nav-item is-active">
+              <i class="fas fa-house"></i>
+              <span>Գլխավոր</span>
+            </a>
+            <a href="gallery.html" class="dilif-nav-item">
+              <i class="fas fa-images"></i>
+              <span>Նկարներ</span>
+            </a>
+            <a href="barbar.html" class="dilif-nav-item">
+              <i class="fas fa-comments"></i>
+              <span>Բարբառ</span>
+            </a>
+            <a href="#sightseeing" class="dilif-nav-item">
+              <i class="fas fa-place-of-worship"></i>
+              <span>Վայրեր</span>
+            </a>
+          </div>
+        </nav>
+        <script src="splash.js"></script>
+    </body>
+</html
