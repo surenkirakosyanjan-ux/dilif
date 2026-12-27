@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "online.dilif.twa",
+        "sha256_cert_fingerprints": ["FF:04:C7:16:7D:9C:B5:91:43:BE:2C:52:F2:9E:60:9C:0F:D3:10:06:95:9F:11:CC:F5:78:1B:24:D1:0E:BC:1F"]
+      }
+    }]
