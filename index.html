@@ -731,5 +731,24 @@ setInterval(createSnowflake, 120);
           </div>
         </nav>
         <script src="splash.js"></script>
+	<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    try {
+      await OneSignal.init({
+        appId: "7c57f6f6-b113-465c-a744-51806b21bb37",
+        allowLocalhostAsSecureOrigin: false
+      });
+
+      if ("Notification" in window && Notification.permission === "default") {
+        await OneSignal.Notifications.requestPermission();
+      }
+    } catch (e) {
+      console.warn("OneSignal error:", e);
+    }
+  });
+</script>
+
     </body>
 </html
